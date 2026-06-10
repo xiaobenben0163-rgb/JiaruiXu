@@ -1,0 +1,1716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24 Solar Terms Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <style>
+    :root {
+      --ink: #1f1b16;
+      --muted: #746b5d;
+      --paper: #fbf6e9;
+      --card: rgba(255, 252, 244, 0.92);
+      --rice: #fffdf7;
+      --gold: #b58a45;
+      --gold-soft: #ead7ae;
+      --bamboo: #536f58;
+      --bamboo-2: #789276;
+      --line: rgba(83, 71, 50, 0.16);
+      --shadow: 0 26px 70px rgba(42, 35, 24, 0.14);
+      --radius: 30px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Serif SC", Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(181, 138, 69, 0.18), transparent 34%),
+        radial-gradient(circle at 88% 14%, rgba(83, 111, 88, 0.16), transparent 30%),
+        linear-gradient(135deg, #fbf6e9 0%, #eef0df 55%, #f5ead2 100%);
+      line-height: 1.55;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 88px),
+        linear-gradient(rgba(255,255,255,0.38), rgba(255,255,255,0.04));
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+    }
+
+    .page {
+      position: relative;
+      width: min(1200px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    .hero,
+    .app-card,
+    .side-card,
+    .success-card {
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: end;
+      margin-bottom: 22px;
+      padding: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,252,244,0.92), rgba(234,215,174,0.58)),
+        linear-gradient(120deg, rgba(83,111,88,0.10), rgba(181,138,69,0.12));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      color: var(--bamboo);
+      font-weight: 900;
+    }
+
+    .seal {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border: 1px solid rgba(181,138,69,0.42);
+      border-radius: 18px;
+      color: var(--gold);
+      background: linear-gradient(145deg, #fffdf7, #ecd9b3);
+      box-shadow: 0 14px 28px rgba(115, 82, 41, 0.14);
+      font-size: 23px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .language-select,
+    input,
+    select {
+      min-height: 50px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--ink);
+      background: rgba(255, 253, 247, 0.92);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 10px 22px rgba(42,35,24,0.05);
+    }
+
+    .language-select {
+      width: auto;
+      min-width: 170px;
+      color: var(--bamboo);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .kicker,
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      color: var(--bamboo);
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.04;
+    }
+
+    h2 {
+      color: var(--bamboo);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.16;
+    }
+
+    h3 {
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    .intro,
+    .subtext {
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 780px;
+      margin: 14px 0 0;
+      font-size: 17px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.34fr) minmax(330px, 0.66fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .layout.hidden,
+    .success-card.hidden {
+      display: none;
+    }
+
+    .app-card {
+      overflow: hidden;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(234, 215, 174, 0.45);
+    }
+
+    .step-tab {
+      min-height: 74px;
+      padding: 12px;
+      border-radius: 22px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .step-tab small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .step-tab.active {
+      color: white;
+      background: linear-gradient(135deg, var(--bamboo), var(--bamboo-2));
+      box-shadow: 0 16px 32px rgba(83, 111, 88, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .step {
+      display: none;
+      padding: 34px;
+      animation: fadeIn 0.28s ease both;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-grid,
+    .option-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .quiz-card,
+    .form-section {
+      padding: 20px;
+      border: 1px solid rgba(83, 71, 50, 0.12);
+      border-radius: 24px;
+      background: rgba(255,253,247,0.72);
+    }
+
+    .quiz-options,
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .choice-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .choice {
+      position: relative;
+      display: block;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice span {
+      display: flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(246,239,224,0.78));
+      box-shadow: 0 8px 18px rgba(42,35,24,0.05);
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .choice span:hover {
+      border-color: rgba(181,138,69,0.5);
+      transform: translateY(-2px);
+    }
+
+    .choice input:checked + span {
+      border-color: rgba(181,138,69,0.82);
+      color: var(--bamboo);
+      background: linear-gradient(135deg, #fff4dc, #e8d0a4);
+      box-shadow: inset 0 0 0 1px rgba(181,138,69,0.34), 0 14px 28px rgba(181,138,69,0.13);
+      font-weight: 900;
+    }
+
+    .term-result,
+    .price-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-top: 22px;
+      padding: 18px;
+      border: 1px solid rgba(181,138,69,0.26);
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255,249,237,0.94), rgba(224,235,222,0.72));
+    }
+
+    .term-img,
+    .side-card img,
+    .success-hero img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 22px 46px rgba(42,35,24,0.18);
+    }
+
+    .term-meta {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: max-content;
+      padding: 8px 12px;
+      border: 1px solid rgba(181,138,69,0.36);
+      border-radius: 999px;
+      color: var(--bamboo);
+      background: var(--gold-soft);
+      font-weight: 900;
+    }
+
+    .manual-picker {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,253,247,0.72);
+      border: 1px solid var(--line);
+    }
+
+    .manual-picker.show {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      color: var(--bamboo);
+      font-weight: 800;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(181,138,69,0.18);
+    }
+
+    .price-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .price-item {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,253,247,0.84);
+      border: 1px solid rgba(181,138,69,0.18);
+    }
+
+    .price-item strong {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .price-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--bamboo);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .actions,
+    .success-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 34px 34px;
+      flex-wrap: wrap;
+    }
+
+    .success-actions {
+      padding: 24px 0 0;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(135deg, var(--bamboo), var(--bamboo-2));
+      box-shadow: 0 16px 30px rgba(83,111,88,0.2);
+      cursor: pointer;
+      font-weight: 900;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 36px rgba(83,111,88,0.24);
+    }
+
+    .btn.secondary {
+      color: var(--bamboo);
+      background: rgba(255,253,247,0.84);
+      border: 1px solid rgba(181,138,69,0.24);
+      box-shadow: 0 10px 24px rgba(42,35,24,0.08);
+    }
+
+    .btn.gold {
+      color: #2a1e12;
+      background: linear-gradient(135deg, #f2d59c, var(--gold));
+      box-shadow: 0 16px 30px rgba(181,138,69,0.24);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .side {
+      position: sticky;
+      top: 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .side-card {
+      padding: 22px;
+    }
+
+    .summary-list,
+    .receipt-list {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      margin: 18px 0 0;
+      list-style: none;
+    }
+
+    .summary-list li,
+    .receipt-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(116,107,93,0.16);
+    }
+
+    .summary-list strong,
+    .receipt-list strong {
+      color: var(--muted);
+    }
+
+    .summary-list span,
+    .receipt-list span {
+      max-width: 58%;
+      text-align: right;
+      color: var(--bamboo);
+      font-weight: 900;
+    }
+
+    .total {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      color: white;
+      background: linear-gradient(135deg, var(--bamboo), #2f4a3b);
+    }
+
+    .total strong {
+      display: block;
+      color: rgba(255,255,255,0.76);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .total span {
+      display: block;
+      margin-top: 4px;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .alert {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(181,138,69,0.3);
+      border-radius: 18px;
+      color: #865b2d;
+      background: rgba(250,235,202,0.76);
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .success-card {
+      display: none;
+      padding: 34px;
+    }
+
+    .success-card.show {
+      display: block;
+    }
+
+    .success-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(310px, 0.54fr);
+      gap: 28px;
+      align-items: start;
+      padding: 18px;
+      border-radius: 28px;
+      border: 1px solid rgba(181,138,69,0.16);
+      background: linear-gradient(135deg, rgba(255,253,247,0.86), rgba(224,235,222,0.62));
+    }
+
+    .reference {
+      display: inline-flex;
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--bamboo);
+      background: var(--gold-soft);
+      font-weight: 900;
+    }
+
+    .print-note {
+      min-height: 22px;
+      color: var(--bamboo);
+      font-weight: 800;
+    }
+
+    .print-receipt {
+      display: none;
+      width: 794px;
+      padding: 42px;
+      color: #111;
+      background: white;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.45;
+    }
+
+    .print-receipt h2 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    .print-receipt h3 {
+      margin: 28px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #d7d7d7;
+      color: #333;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .print-receipt .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 22px;
+      border-bottom: 2px solid #111;
+    }
+
+    .print-receipt .ref {
+      padding: 10px 12px;
+      border: 1px solid #d7d7d7;
+      border-radius: 8px;
+      background: #f5f5f5;
+      font-weight: 900;
+    }
+
+    .print-receipt .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 28px;
+    }
+
+    .print-receipt .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e1e1e1;
+    }
+
+    .print-receipt .row span {
+      max-width: 58%;
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .print-receipt .print-total {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border: 1px solid #111;
+      border-radius: 8px;
+      font-size: 22px;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .layout,
+      .term-result,
+      .success-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .side {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: min(100% - 20px, 1200px);
+        padding-top: 12px;
+      }
+
+      .hero,
+      .step,
+      .side-card,
+      .success-card {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .hero-actions,
+      .steps,
+      .quiz-options,
+      .choice-grid,
+      .choice-grid.three,
+      .choice-grid.four,
+      .form-grid,
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .language-select,
+      .btn {
+        width: 100%;
+      }
+
+      .actions,
+      .success-actions {
+        flex-direction: column-reverse;
+        padding: 0 20px 20px;
+      }
+
+      .success-actions {
+        padding: 20px 0 0;
+      }
+
+      .summary-list li,
+      .receipt-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .summary-list span,
+      .receipt-list span {
+        max-width: 100%;
+        text-align: left;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white !important; }
+      body::before { display: none !important; }
+      body * { visibility: hidden !important; }
+      #printReceipt,
+      #printReceipt * { visibility: visible !important; }
+      #printReceipt {
+        display: block !important;
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        padding: 0;
+        background: white;
+      }
+      #printReceipt .top,
+      #printReceipt .row,
+      #printReceipt h3,
+      #printReceipt .print-total {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Chinese scroll/handbook polish layer */
+    body {
+      font-family: "Noto Serif SC", Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(182, 92, 60, 0.08), transparent 22%),
+        radial-gradient(circle at 82% 4%, rgba(95, 123, 92, 0.13), transparent 28%),
+        linear-gradient(90deg, rgba(120, 90, 48, 0.05) 0 1px, transparent 1px 64px),
+        linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.02)),
+        #fcf8ef;
+      color: #2c2b28;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 16% 22%, rgba(44,43,40,0.05), transparent 26%),
+        radial-gradient(circle at 72% 78%, rgba(95,123,92,0.08), transparent 24%),
+        repeating-linear-gradient(35deg, rgba(95, 86, 68, 0.025) 0 2px, transparent 2px 9px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 1px, transparent 1px 72px);
+      mix-blend-mode: multiply;
+    }
+
+    .hero,
+    .app-card,
+    .side-card,
+    .success-card {
+      position: relative;
+      border: 1px solid rgba(201,168,124,0.52);
+      outline: 1px solid rgba(201,168,124,0.22);
+      outline-offset: -9px;
+      background:
+        linear-gradient(135deg, rgba(252,248,239,0.96), rgba(247,238,217,0.9)),
+        repeating-linear-gradient(0deg, rgba(95,123,92,0.025) 0 1px, transparent 1px 11px);
+      box-shadow: 0 24px 70px rgba(44,43,40,0.14), inset 0 0 0 1px rgba(255,255,255,0.65);
+    }
+
+    .hero::before,
+    .app-card::before,
+    .side-card::before,
+    .success-card::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      border-radius: 22px;
+      background:
+        linear-gradient(#c9a87c, #c9a87c) left top / 42px 1px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) left top / 1px 42px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) right top / 42px 1px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) right top / 1px 42px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) left bottom / 42px 1px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) left bottom / 1px 42px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) right bottom / 42px 1px no-repeat,
+        linear-gradient(#c9a87c, #c9a87c) right bottom / 1px 42px no-repeat;
+      opacity: 0.72;
+    }
+
+    h1,
+    h2,
+    .brand {
+      font-family: "Ma Shan Zheng", "Noto Serif SC", Georgia, serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      color: #2c2b28;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+    }
+
+    h2,
+    h3,
+    label,
+    .term-meta .tag {
+      color: #5f7b5c;
+    }
+
+    .seal {
+      border-radius: 8px;
+      color: #fcf8ef;
+      background: #b65c3c;
+      box-shadow: inset 0 0 0 2px rgba(252,248,239,0.42), 0 12px 24px rgba(182,92,60,0.22);
+      font-family: "Ma Shan Zheng", "Noto Serif SC", serif;
+    }
+
+    .kicker,
+    .eyebrow {
+      color: #b65c3c;
+    }
+
+    .btn,
+    .step-tab.active {
+      border: 1px solid rgba(201,168,124,0.72);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -10px 18px rgba(44,43,40,0.1), 0 16px 32px rgba(95,123,92,0.18);
+    }
+
+    .btn:hover {
+      background-image:
+        linear-gradient(100deg, transparent 0%, rgba(252,248,239,0.24) 46%, transparent 58%),
+        linear-gradient(135deg, #5f7b5c, #789276);
+    }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #e2c58f, #c9a87c);
+      border-color: rgba(182,92,60,0.36);
+    }
+
+    .term-img,
+    .side-card img,
+    .success-hero img {
+      padding: 10px;
+      border: 1px solid rgba(201,168,124,0.5);
+      background:
+        linear-gradient(135deg, rgba(252,248,239,0.9), rgba(234,215,174,0.66));
+      box-shadow: 0 18px 38px rgba(44,43,40,0.16), inset 0 0 0 1px rgba(255,255,255,0.7);
+    }
+
+    .quiz-card,
+    .form-section,
+    .term-result,
+    .price-grid {
+      border-color: rgba(201,168,124,0.3);
+      background:
+        linear-gradient(135deg, rgba(255,253,247,0.82), rgba(245,235,213,0.72));
+    }
+
+    .choice span,
+    input,
+    select {
+      border-color: rgba(201,168,124,0.28);
+      background: rgba(255,253,247,0.9);
+    }
+
+    .choice input:checked + span {
+      color: #2c2b28;
+      border-color: rgba(182,92,60,0.48);
+      background:
+        linear-gradient(120deg, rgba(182,92,60,0.12), transparent 46%),
+        linear-gradient(135deg, #fff6df, #dec18a);
+    }
+
+    .flatpickr-calendar {
+      border: 1px solid rgba(201,168,124,0.55);
+      border-radius: 24px;
+      background: #fcf8ef;
+      box-shadow: 0 24px 60px rgba(44,43,40,0.2);
+      font-family: "Noto Serif SC", Georgia, serif;
+      overflow: hidden;
+    }
+
+    .flatpickr-months,
+    .flatpickr-weekdays {
+      background: #efe2c4;
+    }
+
+    .flatpickr-current-month,
+    .flatpickr-weekday {
+      color: #2c2b28;
+      font-weight: 900;
+    }
+
+    .flatpickr-day {
+      border-radius: 12px;
+      color: #2c2b28;
+    }
+
+    .flatpickr-day.today {
+      border-color: #b65c3c;
+    }
+
+    .flatpickr-day.selected,
+    .flatpickr-day.selected:hover {
+      border-color: #5f7b5c;
+      background: #5f7b5c;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <div class="brand"><div class="seal">节</div><span>Solar Terms Retreat</span></div>
+        <p class="kicker" data-i18n="kicker"></p>
+        <h1 data-i18n="heroTitle"></h1>
+        <p class="intro" data-i18n="heroIntro"></p>
+      </div>
+      <div class="hero-actions">
+        <select class="language-select" id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <button class="btn secondary" type="button" id="resetBtn" data-i18n="startOver"></button>
+      </div>
+    </header>
+
+    <div class="layout" id="bookingLayout">
+      <section class="app-card">
+        <nav class="steps">
+          <button class="step-tab active" type="button" data-step-target="0"><small data-i18n="step1Small"></small><span data-i18n="step1Title"></span></button>
+          <button class="step-tab" type="button" data-step-target="1"><small data-i18n="step2Small"></small><span data-i18n="step2Title"></span></button>
+        </nav>
+
+        <section class="step active" data-step="0">
+          <h2 data-i18n="quizTitle"></h2>
+          <p class="subtext" data-i18n="quizSub"></p>
+          <div class="quiz-grid" id="quizGrid"></div>
+          <div class="term-result">
+            <img class="term-img" id="matchImage" alt="Solar term room">
+            <div class="term-meta">
+              <p class="eyebrow" data-i18n="matchLabel"></p>
+              <h2 id="matchName"></h2>
+              <p class="subtext" id="matchDesc"></p>
+              <span class="tag" id="matchPrice"></span>
+              <button class="btn secondary" type="button" id="manualToggle" data-i18n="manualButton"></button>
+            </div>
+          </div>
+          <div class="manual-picker" id="manualPicker">
+            <label for="termSelect" data-i18n="manualLabel"></label>
+            <select id="termSelect"></select>
+          </div>
+        </section>
+
+        <section class="step" data-step="1">
+          <h2 data-i18n="bookingTitle"></h2>
+          <p class="subtext" data-i18n="bookingSub"></p>
+          <div class="price-grid">
+            <div class="price-item"><strong data-i18n="nightlyRate"></strong><span id="rateBox">€0</span></div>
+            <div class="price-item"><strong data-i18n="nights"></strong><span id="nightsBox">1</span></div>
+            <div class="price-item"><strong data-i18n="extrasTotal"></strong><span id="extrasBox">€0</span></div>
+            <div class="price-item"><strong data-i18n="grandTotal"></strong><span id="totalBox">€0</span></div>
+          </div>
+
+          <div class="option-grid" id="customizationGrid"></div>
+
+          <div class="form-section">
+            <h3 data-i18n="guestInfo"></h3>
+            <div class="form-grid">
+              <div class="field"><label for="fullName" data-i18n="fullName"></label><input id="fullName" name="fullName" type="text" autocomplete="name"></div>
+              <div class="field"><label for="email" data-i18n="email"></label><input id="email" name="email" type="email" autocomplete="email"></div>
+              <div class="field"><label for="phone" data-i18n="phone"></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="checkin" data-i18n="checkin"></label><input id="checkin" name="checkin" type="text" autocomplete="off" inputmode="none"></div>
+              <div class="field"><label for="checkout" data-i18n="checkout"></label><input id="checkout" name="checkout" type="text" autocomplete="off" inputmode="none"></div>
+            </div>
+          </div>
+
+          <div class="alert" id="alertBox"></div>
+          <button class="btn gold" type="button" id="confirmBtn" data-i18n="confirmBooking"></button>
+        </section>
+
+        <div class="actions">
+          <button class="btn secondary" type="button" id="backBtn" data-i18n="back"></button>
+          <button class="btn" type="button" id="nextBtn" data-i18n="next"></button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="side-card">
+          <p class="eyebrow" data-i18n="selectedTerm"></p>
+          <img id="sideImage" alt="Selected solar term">
+          <h2 id="sideName"></h2>
+          <p class="subtext" id="sideDesc"></p>
+          <span class="tag" id="sidePrice"></span>
+        </section>
+        <section class="side-card">
+          <p class="eyebrow" data-i18n="summaryTitle"></p>
+          <ul class="summary-list" id="summaryList"></ul>
+          <div class="total"><strong data-i18n="grandTotal"></strong><span id="sideTotal">€0</span></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="success-card hidden" id="successView">
+      <div class="success-hero">
+        <div>
+          <p class="eyebrow" data-i18n="successLabel"></p>
+          <h2 id="successTitle"></h2>
+          <p class="subtext" data-i18n="successMessage"></p>
+          <span class="reference" id="referenceBox"></span>
+          <div class="success-actions">
+            <button class="btn gold" type="button" id="printBtn" data-i18n="downloadPdf"></button>
+            <button class="btn" type="button" id="newBookingBtn" data-i18n="newBooking"></button>
+            <p class="print-note" id="printNote"></p>
+          </div>
+        </div>
+        <img id="successImage" alt="Booked solar term room">
+      </div>
+      <ul class="receipt-list" id="successList"></ul>
+      <div class="print-receipt" id="printReceipt" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/zh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/fr.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/it.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/de.js"></script>
+  <script>
+    const STORAGE_KEY = "solarTermHotelState";
+    const LANG_KEY = "solarTermHotelLanguage";
+
+    const translations = {
+      en: {
+        kicker: "24 Solar Terms Hotel",
+        heroTitle: "A seasonal room matched to your personality.",
+        heroIntro: "Take a short quiz, discover your solar term room, personalize your stay, and print an elegant confirmation voucher.",
+        startOver: "Start over",
+        step1Small: "Step 1", step1Title: "Quiz and match", step2Small: "Step 2", step2Title: "Customize and book",
+        quizTitle: "Personality quiz", quizSub: "Six questions map your answers to one of the 24 solar terms. You can also choose another term manually.",
+        matchLabel: "Recommended solar term", manualButton: "Choose another term manually", manualLabel: "Select any solar term",
+        bookingTitle: "Customization and booking", bookingSub: "All options update your confirmation and price in real time.",
+        nightlyRate: "Nightly rate", nights: "Nights", extrasTotal: "Extras", grandTotal: "Grand total", guestInfo: "Guest information",
+        fullName: "Full name", email: "Email", phone: "Phone", checkin: "Check-in date", checkout: "Check-out date", confirmBooking: "Confirm booking", back: "Back", next: "Next",
+        selectedTerm: "Selected solar term", summaryTitle: "Live booking summary", successLabel: "Booking successful", successMessage: "Your seasonal room and custom preferences have been saved.", downloadPdf: "Download PDF confirmation", newBooking: "New booking",
+        roomTotal: "Room total", bookingReference: "Booking reference", bookingDate: "Booking date/time", solarTerm: "Solar term", price: "Price", aromas: "Seasonal aromas", description: "Description",
+        guest: "Guest", dates: "Dates", view: "View", mattress: "Mattress", pillow: "Pillow", duvet: "Duvet", pillowCount: "Pillows", aroma: "Seasonal aroma", drink: "Welcome drink", extras: "Extra services",
+        none: "None", notSelected: "Not selected", alert: "Please complete", printHint: "Print dialog opened. Choose Save as PDF to download your confirmation.", receiptTitle: "Hotel Booking Confirmation", receiptThanks: "Thank you for choosing 24 Solar Terms Hotel. We look forward to welcoming you.", receiptDetails: "Booking details",
+        required: { quiz: "the quiz or manual solar term selection", fullName: "full name", email: "email", phone: "phone", checkin: "a future check-in date", checkout: "a check-out date after check-in", nights: "1-7 nights" },
+        groups: { view: "View preference", mattress: "Mattress firmness", pillow: "Pillow fill", duvet: "Duvet", pillowCount: "Number of pillows", aroma: "Seasonal aroma", drink: "Welcome drink", extras: "Extra services" },
+        options: { lake: "Lake view", city: "City view", garden: "Garden view", soft: "Soft", medium: "Medium", firm: "Firm", down: "Down", latex: "Latex", memory: "Memory foam", buckwheat: "Buckwheat", lightCotton: "Light Cotton", standardTencel: "Standard Tencel", heavySilk: "Heavy Silk", "1": "1", "2": "2", "4": "4", osmanthusOolong: "Osmanthus Oolong", rosePuer: "Rose Pu'er", agedWhite: "Aged White Tea", jasmineLongjing: "Jasmine Longjing", breakfast: "Breakfast", transfer: "Airport transfer", yoga: "Yoga mat" },
+        extraOptions: { breakfast: "Breakfast (+€20/night)", transfer: "Airport transfer (+€35 one way)", yoga: "Yoga mat (free)" },
+        quiz: [
+          ["Your ideal retreat mood is...", ["Quiet and inward", "Softly social", "Balanced", "Bright and lively", "Boldly adventurous"]],
+          ["You are most drawn to...", ["Mist and rain", "Fresh blossoms", "Long sunlight", "Golden harvest", "Snow and stillness"]],
+          ["Your travel rhythm is...", ["Slow", "Gentle", "Flexible", "Active", "Very energetic"]],
+          ["A perfect room should feel...", ["Minimal", "Poetic", "Natural", "Warm", "Luxurious"]],
+          ["Choose a morning scene:", ["Tea in silence", "Garden walk", "City breakfast", "Lake breeze", "Mountain sunrise"]],
+          ["Your preferred season energy is...", ["Deep winter", "Early spring", "High summer", "Clear autumn", "New beginning"]]
+        ]
+      },
+      zh: {
+        kicker: "二十四节气酒店",
+        heroTitle: "用人格匹配你的节气房。",
+        heroIntro: "完成简短问卷，发现你的节气房，定制入住偏好，并打印优雅的预订确认单。",
+        startOver: "重新开始",
+        step1Small: "步骤 1", step1Title: "问卷与匹配", step2Small: "步骤 2", step2Title: "定制与预订",
+        quizTitle: "人格问卷", quizSub: "六个问题会把你的答案映射到二十四节气之一。你也可以手动选择其他节气。",
+        matchLabel: "推荐节气", manualButton: "手动选择其他节气", manualLabel: "选择任意节气",
+        bookingTitle: "定制与预订", bookingSub: "所有选项都会实时更新确认单和价格。",
+        nightlyRate: "每晚价格", nights: "晚数", extrasTotal: "额外服务", grandTotal: "总价", guestInfo: "入住人信息",
+        fullName: "姓名", email: "邮箱", phone: "电话", checkin: "入住日期", checkout: "离店日期", confirmBooking: "确认预订", back: "上一步", next: "下一步",
+        selectedTerm: "已选节气", summaryTitle: "实时预订摘要", successLabel: "预订成功", successMessage: "你的节气房和个性化偏好已保存。", downloadPdf: "下载 PDF 确认单", newBooking: "新预订",
+        roomTotal: "房费合计", bookingReference: "预订编号", bookingDate: "预订日期/时间", solarTerm: "节气", price: "价格", aromas: "节气香氛", description: "描述",
+        guest: "入住人", dates: "日期", view: "景观", mattress: "床垫", pillow: "枕头", duvet: "被子", pillowCount: "枕头数量", aroma: "节气香氛", drink: "欢迎茶饮", extras: "额外服务",
+        none: "无", notSelected: "未选择", alert: "请先完善", printHint: "打印窗口已打开。请选择“另存为 PDF”下载确认单。", receiptTitle: "酒店预订确认单", receiptThanks: "感谢你选择二十四节气酒店。我们期待你的到来。", receiptDetails: "预订详情",
+        required: { quiz: "问卷或手动节气选择", fullName: "姓名", email: "邮箱", phone: "电话", checkin: "未来入住日期", checkout: "晚于入住日期的离店日期", nights: "1-7 晚" },
+        groups: { view: "景观偏好", mattress: "床垫软硬度", pillow: "枕头填充", duvet: "被子", pillowCount: "枕头数量", aroma: "节气香氛", drink: "欢迎茶饮", extras: "额外服务" },
+        options: { lake: "湖景", city: "城市景观", garden: "花园景观", soft: "偏软", medium: "适中", firm: "偏硬", down: "羽绒", latex: "乳胶", memory: "记忆棉", buckwheat: "荞麦", lightCotton: "轻薄纯棉", standardTencel: "标准天丝", heavySilk: "加厚蚕丝", "1": "1", "2": "2", "4": "4", osmanthusOolong: "桂花乌龙", rosePuer: "玫瑰普洱", agedWhite: "陈年白茶", jasmineLongjing: "茉莉龙井", breakfast: "早餐", transfer: "机场接送", yoga: "瑜伽垫" },
+        extraOptions: { breakfast: "早餐（+€20/晚）", transfer: "机场接送（+€35/单程）", yoga: "瑜伽垫（免费）" },
+        quiz: [["理想的度假氛围是……", ["安静内省", "轻松社交", "平衡自在", "明亮热闹", "大胆冒险"]], ["你更被什么吸引？", ["雾与雨", "新鲜花朵", "漫长日照", "金色收获", "雪与静谧"]], ["你的旅行节奏是……", ["缓慢", "温和", "灵活", "活跃", "非常有能量"]], ["完美房间应该感觉……", ["极简", "诗意", "自然", "温暖", "奢华"]], ["选择一个清晨场景：", ["安静饮茶", "花园散步", "城市早餐", "湖边微风", "山间日出"]], ["你喜欢的季节能量是……", ["深冬", "早春", "盛夏", "清秋", "新的开始"]]]
+      }
+    };
+
+    const copyWith = (base, changes) => ({ ...base, ...changes, required: { ...base.required, ...(changes.required || {}) }, groups: { ...base.groups, ...(changes.groups || {}) }, options: { ...base.options, ...(changes.options || {}) }, extraOptions: { ...base.extraOptions, ...(changes.extraOptions || {}) } });
+    translations.fr = copyWith(translations.en, { kicker: "Hôtel des 24 périodes solaires", heroTitle: "Une chambre saisonnière accordée à votre personnalité.", heroIntro: "Répondez au quiz, découvrez votre période solaire, personnalisez votre séjour et imprimez un bon de confirmation.", startOver: "Recommencer", step1Small: "Étape 1", step1Title: "Quiz et affinité", step2Small: "Étape 2", step2Title: "Personnaliser et réserver", quizTitle: "Quiz de personnalité", matchLabel: "Période recommandée", manualButton: "Choisir une autre période", manualLabel: "Sélectionnez une période solaire", bookingTitle: "Personnalisation et réservation", nightlyRate: "Prix par nuit", nights: "Nuits", extrasTotal: "Extras", grandTotal: "Total", guestInfo: "Informations client", fullName: "Nom complet", phone: "Téléphone", checkin: "Date d’arrivée", checkout: "Date de départ", confirmBooking: "Confirmer la réservation", back: "Retour", next: "Suivant", selectedTerm: "Période choisie", summaryTitle: "Résumé en direct", successLabel: "Réservation réussie", downloadPdf: "Télécharger la confirmation PDF", newBooking: "Nouvelle réservation", roomTotal: "Total chambre", bookingReference: "Référence", bookingDate: "Date/heure", solarTerm: "Période solaire", price: "Prix", aromas: "Arômes saisonniers", guest: "Client", dates: "Dates", view: "Vue", mattress: "Matelas", pillow: "Oreiller", duvet: "Couette", pillowCount: "Oreillers", aroma: "Arôme saisonnier", drink: "Boisson d’accueil", extras: "Services", none: "Aucun", notSelected: "Non sélectionné", alert: "Veuillez compléter", printHint: "La fenêtre d’impression est ouverte. Choisissez Enregistrer en PDF.", receiptTitle: "Confirmation de réservation", receiptDetails: "Détails de réservation", required: { quiz: "le quiz ou la sélection manuelle", fullName: "nom complet", phone: "téléphone", checkin: "date future", checkout: "date de départ après l’arrivée", nights: "1 à 7 nuits" } });
+    translations.it = copyWith(translations.en, { kicker: "Hotel dei 24 termini solari", heroTitle: "Una camera stagionale abbinata alla tua personalità.", heroIntro: "Fai il quiz, scopri il tuo termine solare, personalizza il soggiorno e stampa la conferma.", startOver: "Ricomincia", step1Small: "Fase 1", step1Title: "Quiz e abbinamento", step2Small: "Fase 2", step2Title: "Personalizza e prenota", quizTitle: "Quiz di personalità", matchLabel: "Termine consigliato", manualButton: "Scegli un altro termine", manualLabel: "Seleziona un termine solare", bookingTitle: "Personalizzazione e prenotazione", nightlyRate: "Prezzo notte", nights: "Notti", extrasTotal: "Extra", grandTotal: "Totale", guestInfo: "Dati ospite", fullName: "Nome completo", phone: "Telefono", checkin: "Check-in", checkout: "Check-out", confirmBooking: "Conferma prenotazione", back: "Indietro", next: "Avanti", selectedTerm: "Termine selezionato", summaryTitle: "Riepilogo live", successLabel: "Prenotazione riuscita", downloadPdf: "Scarica conferma PDF", newBooking: "Nuova prenotazione", roomTotal: "Totale camera", bookingReference: "Riferimento", bookingDate: "Data/ora", solarTerm: "Termine solare", price: "Prezzo", aromas: "Aromi stagionali", guest: "Ospite", dates: "Date", view: "Vista", mattress: "Materasso", pillow: "Cuscino", duvet: "Piumone", pillowCount: "Cuscini", aroma: "Aroma stagionale", drink: "Drink di benvenuto", extras: "Extra", none: "Nessuno", notSelected: "Non selezionato", alert: "Completa", printHint: "La finestra di stampa è aperta. Scegli Salva come PDF.", receiptTitle: "Conferma prenotazione", receiptDetails: "Dettagli prenotazione", required: { quiz: "il quiz o la selezione manuale", fullName: "nome completo", phone: "telefono", checkin: "data futura", checkout: "check-out dopo il check-in", nights: "1-7 notti" } });
+    translations.de = copyWith(translations.en, { kicker: "Hotel der 24 Sonnenjahreszeiten", heroTitle: "Ein saisonales Zimmer passend zu Ihrer Persönlichkeit.", heroIntro: "Machen Sie das Quiz, entdecken Sie Ihre Sonnenzeit, personalisieren Sie den Aufenthalt und drucken Sie eine Bestätigung.", startOver: "Neu starten", step1Small: "Schritt 1", step1Title: "Quiz und Match", step2Small: "Schritt 2", step2Title: "Personalisieren und buchen", quizTitle: "Persönlichkeitsquiz", matchLabel: "Empfohlene Sonnenzeit", manualButton: "Andere Sonnenzeit wählen", manualLabel: "Sonnenzeit auswählen", bookingTitle: "Personalisierung und Buchung", nightlyRate: "Preis pro Nacht", nights: "Nächte", extrasTotal: "Extras", grandTotal: "Gesamt", guestInfo: "Gastdaten", fullName: "Vollständiger Name", phone: "Telefon", checkin: "Anreise", checkout: "Abreise", confirmBooking: "Buchung bestätigen", back: "Zurück", next: "Weiter", selectedTerm: "Gewählte Sonnenzeit", summaryTitle: "Live-Zusammenfassung", successLabel: "Buchung erfolgreich", downloadPdf: "PDF-Bestätigung herunterladen", newBooking: "Neue Buchung", roomTotal: "Zimmer gesamt", bookingReference: "Referenz", bookingDate: "Datum/Uhrzeit", solarTerm: "Sonnenzeit", price: "Preis", aromas: "Saisonale Aromen", guest: "Gast", dates: "Daten", view: "Aussicht", mattress: "Matratze", pillow: "Kissen", duvet: "Bettdecke", pillowCount: "Kissen", aroma: "Saisonales Aroma", drink: "Begrüßungsgetränk", extras: "Extras", none: "Keine", notSelected: "Nicht ausgewählt", alert: "Bitte vervollständigen", printHint: "Der Druckdialog ist geöffnet. Wählen Sie Als PDF speichern.", receiptTitle: "Buchungsbestätigung", receiptDetails: "Buchungsdetails", required: { quiz: "Quiz oder manuelle Auswahl", fullName: "vollständiger Name", phone: "Telefon", checkin: "zukünftiges Datum", checkout: "Abreise nach der Anreise", nights: "1-7 Nächte" } });
+    translations.fr.groups = { view: "Préférence de vue", mattress: "Fermeté du matelas", pillow: "Garnissage de l’oreiller", duvet: "Couette", pillowCount: "Nombre d’oreillers", aroma: "Arôme saisonnier", drink: "Boisson d’accueil", extras: "Services supplémentaires" };
+    translations.fr.options = { ...translations.fr.options, lake: "Vue sur le lac", city: "Vue sur la ville", garden: "Vue sur le jardin", soft: "Souple", medium: "Moyen", firm: "Ferme", down: "Duvet", latex: "Latex", memory: "Mousse à mémoire", buckwheat: "Sarrasin", lightCotton: "Coton léger", standardTencel: "Tencel standard", heavySilk: "Soie chaude", osmanthusOolong: "Oolong à l’osmanthus", rosePuer: "Pu’er à la rose", agedWhite: "Thé blanc vieilli", jasmineLongjing: "Longjing au jasmin", breakfast: "Petit-déjeuner", transfer: "Transfert aéroport", yoga: "Tapis de yoga" };
+    translations.fr.extraOptions = { breakfast: "Petit-déjeuner (+20 €/nuit)", transfer: "Transfert aéroport (+35 € aller simple)", yoga: "Tapis de yoga (gratuit)" };
+    translations.it.groups = { view: "Vista preferita", mattress: "Rigidità materasso", pillow: "Imbottitura cuscino", duvet: "Piumone", pillowCount: "Numero di cuscini", aroma: "Aroma stagionale", drink: "Drink di benvenuto", extras: "Servizi extra" };
+    translations.it.options = { ...translations.it.options, lake: "Vista lago", city: "Vista città", garden: "Vista giardino", soft: "Morbido", medium: "Medio", firm: "Rigido", down: "Piuma", latex: "Lattice", memory: "Memory foam", buckwheat: "Grano saraceno", lightCotton: "Cotone leggero", standardTencel: "Tencel standard", heavySilk: "Seta pesante", osmanthusOolong: "Oolong all’osmanto", rosePuer: "Pu’er alla rosa", agedWhite: "Tè bianco invecchiato", jasmineLongjing: "Longjing al gelsomino", breakfast: "Colazione", transfer: "Transfer aeroporto", yoga: "Tappetino yoga" };
+    translations.it.extraOptions = { breakfast: "Colazione (+20 €/notte)", transfer: "Transfer aeroporto (+35 € solo andata)", yoga: "Tappetino yoga (gratis)" };
+    translations.de.groups = { view: "Aussicht", mattress: "Matratzenhärte", pillow: "Kissenfüllung", duvet: "Bettdecke", pillowCount: "Anzahl Kissen", aroma: "Saisonales Aroma", drink: "Begrüßungsgetränk", extras: "Zusatzleistungen" };
+    translations.de.options = { ...translations.de.options, lake: "Seeblick", city: "Stadtblick", garden: "Gartenblick", soft: "Weich", medium: "Mittel", firm: "Fest", down: "Daunen", latex: "Latex", memory: "Memory-Schaum", buckwheat: "Buchweizen", lightCotton: "Leichte Baumwolle", standardTencel: "Standard-Tencel", heavySilk: "Schwere Seide", osmanthusOolong: "Osmanthus-Oolong", rosePuer: "Rosen-Pu’er", agedWhite: "Gereifter weißer Tee", jasmineLongjing: "Jasmin-Longjing", breakfast: "Frühstück", transfer: "Flughafentransfer", yoga: "Yogamatte" };
+    translations.de.extraOptions = { breakfast: "Frühstück (+20 €/Nacht)", transfer: "Flughafentransfer (+35 € einfach)", yoga: "Yogamatte (gratis)" };
+
+    const termData = [
+      ["Start of Spring","立春","Début du printemps","Inizio della primavera","Frühlingsbeginn",210,["Citrus Refreshing","Plum Blossom"],"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"],
+      ["Rain Water","雨水","Eau de pluie","Acqua piovana","Regenwasser",195,["White Tea","Rain Dew"],"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80"],
+      ["Awakening of Insects","惊蛰","Réveil des insectes","Risveglio degli insetti","Erwachen der Insekten",205,["Green Bamboo","Fresh Mint"],"https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=900&q=80"],
+      ["Spring Equinox","春分","Équinoxe de printemps","Equinozio di primavera","Frühlings-Tagundnachtgleiche",230,["Cherry Blossom","Young Grass"],"https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?auto=format&fit=crop&w=900&q=80"],
+      ["Clear and Bright","清明","Clair et lumineux","Chiaro e luminoso","Klar und hell",245,["Willow Leaf","Fresh Tea"],"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80"],
+      ["Grain Rain","谷雨","Pluie des céréales","Pioggia del grano","Getreideregen",220,["Peony","Rain Orchid"],"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"],
+      ["Start of Summer","立夏","Début de l’été","Inizio dell’estate","Sommerbeginn",235,["Lotus Leaf","Citrus Peel"],"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"],
+      ["Grain Buds","小满","Petite abondance","Piccola pienezza","Kleine Fülle",250,["Wheat Blossom","Honeyed Tea"],"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"],
+      ["Grain in Ear","芒种","Grain en épi","Grano in spiga","Korn in der Ähre",215,["Rice Field","Bergamot"],"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80"],
+      ["Summer Solstice","夏至","Solstice d’été","Solstizio d’estate","Sommersonnenwende",310,["Lotus","Sunlit Cedar"],"https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"],
+      ["Minor Heat","小暑","Petite chaleur","Piccolo caldo","Kleine Hitze",260,["Water Lily","Lemongrass"],"https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Major Heat","大暑","Grande chaleur","Grande caldo","Große Hitze",285,["Sandalwood","Summer Fig"],"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"],
+      ["Start of Autumn","立秋","Début de l’automne","Inizio dell’autunno","Herbstbeginn",255,["Osmanthus","Dry Cedar"],"https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=900&q=80"],
+      ["End of Heat","处暑","Fin de la chaleur","Fine del caldo","Ende der Hitze",240,["Pear Blossom","White Musk"],"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80&sig=end-heat"],
+      ["White Dew","白露","Rosée blanche","Rugiada bianca","Weißer Tau",275,["White Tea","Moon Osmanthus"],"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80&sig=white-dew"],
+      ["Autumn Equinox","秋分","Équinoxe d’automne","Equinozio d’autunno","Herbst-Tagundnachtgleiche",265,["Amber Wood","Chrysanthemum"],"https://images.unsplash.com/photo-1508264165352-258db2ebd59b?auto=format&fit=crop&w=900&q=80"],
+      ["Cold Dew","寒露","Rosée froide","Rugiada fredda","Kalter Tau",295,["Pine Needle","Cold Plum"],"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80&sig=cold-dew"],
+      ["Frost Descent","霜降","Descente du givre","Discesa della brina","Frostabstieg",305,["Frosted Cedar","Smoked Tea"],"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80"],
+      ["Start of Winter","立冬","Début de l’hiver","Inizio dell’inverno","Winterbeginn",320,["Dark Tea","Hinoki"],"https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80"],
+      ["Minor Snow","小雪","Petite neige","Piccola neve","Kleiner Schnee",290,["Snow Pear","Soft Cedar"],"https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80"],
+      ["Major Snow","大雪","Grande neige","Grande neve","Großer Schnee",330,["Winter Pine","Aged White Tea"],"https://images.unsplash.com/photo-1477601263568-180e2c6d046e?auto=format&fit=crop&w=900&q=80"],
+      ["Winter Solstice","冬至","Solstice d’hiver","Solstizio d’inverno","Wintersonnenwende",350,["Black Sesame","Agarwood"],"https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80"],
+      ["Minor Cold","小寒","Petit froid","Piccolo freddo","Kleine Kälte",300,["Ginger Tea","Juniper"],"https://images.unsplash.com/photo-1455156218388-5e61b526818b?auto=format&fit=crop&w=900&q=80"],
+      ["Major Cold","大寒","Grand froid","Grande freddo","Große Kälte",340,["Cedar Smoke","Red Date"],"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"]
+    ].map((item, id) => ({ id, name_en:item[0], name_zh:item[1], name_fr:item[2], name_it:item[3], name_de:item[4], price:item[5], aromas:item[6], img:item[7] }));
+
+    const interiorRoomImages = [
+      "https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop&sig=lichun-room",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80&sig=yushui",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80&sig=jingzhe",
+      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80&sig=chunfen",
+      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80&sig=qingming",
+      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80&sig=guyu",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80&sig=lixia",
+      "https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=900&q=80&sig=xiaoman",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80&sig=mangzhong",
+      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80&sig=xiazhi",
+      "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=900&q=80&sig=xiaoshu",
+      "https://images.unsplash.com/photo-1598928636135-d146006ff4be?auto=format&fit=crop&w=900&q=80&sig=Dashu",
+      "https://images.unsplash.com/photo-1560448204-61dc36dc98c8?auto=format&fit=crop&w=900&q=80&sig=liqiu",
+      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80&sig=chushu",
+      "https://images.unsplash.com/photo-1566195992011-5f6b21e539aa?auto=format&fit=crop&w=900&q=80&sig=bailu",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80&sig=qiufen",
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80&sig=hanlu",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80&sig=shuangjiang",
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80&sig=lidong",
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80&sig=xiaoxue",
+      "https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&w=900&q=80&sig=daxue",
+      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80&sig=dongzhi",
+      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80&sig=xiaohan",
+      "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?auto=format&fit=crop&w=900&q=80&sig=dahan"
+    ];
+
+    const seasonalAromaPairs = [
+      ["Jasmine", "Green Tea"], ["Plum Blossom", "Rain Dew"], ["Peony", "Bamboo Leaf"], ["Cherry Blossom", "Fresh Grass"], ["Willow Leaf", "White Tea"], ["Orchid", "Spring Moss"],
+      ["Citrus Zest", "Lemongrass"], ["Mint", "Lotus Leaf"], ["Bergamot", "Green Mandarin"], ["Watermelon", "Sunlit Cedar"], ["Peppermint", "Lemon Tea"], ["Grapefruit", "Cooling Basil"],
+      ["Osmanthus", "Fig"], ["Pear Blossom", "Amber Wood"], ["White Tea", "Cedarwood"], ["Chrysanthemum", "Dried Orange Peel"], ["Pine Needle", "Smoked Tea"], ["Cedarwood", "Warm Fig"],
+      ["Sandalwood", "Cedar"], ["Vanilla", "Snow Pear"], ["Frankincense", "Winter Pine"], ["Sandalwood", "Cinnamon"], ["Juniper", "Ginger Tea"], ["Agarwood", "Red Date"]
+    ];
+
+    termData.forEach((term, index) => {
+      term.img = interiorRoomImages[index];
+      term.aromas = seasonalAromaPairs[index];
+    });
+
+    const quizScores = [
+      [0, 5, 10, 15, 20],
+      [1, 4, 9, 14, 19],
+      [2, 6, 11, 16, 21],
+      [3, 7, 12, 17, 22],
+      [0, 8, 13, 18, 23],
+      [1, 6, 10, 15, 20]
+    ];
+
+    const defaultState = {
+      step: 0,
+      quiz: {},
+      matchedId: 0,
+      selectedId: 0,
+      manual: false,
+      showManual: false,
+      view: "lake",
+      mattress: "medium",
+      pillow: "down",
+      duvet: "standardTencel",
+      pillowCount: "2",
+      aroma: "none",
+      drink: "osmanthusOolong",
+      extras: [],
+      fullName: "",
+      email: "",
+      phone: "",
+      checkin: "",
+      checkout: "",
+      booked: false,
+      reference: "",
+      submittedAt: ""
+    };
+
+    let lang = localStorage.getItem(LANG_KEY) || "en";
+    if (!translations[lang]) lang = "en";
+    let state = loadState();
+    let checkinPicker = null;
+    let checkoutPicker = null;
+
+    const $ = (id) => document.getElementById(id);
+    const tt = (key) => translations[lang][key] ?? translations.en[key] ?? key;
+    const termName = (term) => term[`name_${lang}`] || term.name_en;
+    const money = (value) => `€${Math.round(value).toLocaleString("en-US")}`;
+    const optionLabel = (value) => translations[lang].options[value] || translations.en.options[value] || value;
+    const aromaLexicon = {
+      "Jasmine": { zh:"茉莉", fr:"Jasmin", it:"Gelsomino", de:"Jasmin" },
+      "Green Tea": { zh:"绿茶", fr:"Thé vert", it:"Tè verde", de:"Grüner Tee" },
+      "Plum Blossom": { zh:"梅花", fr:"Fleur de prunier", it:"Fiore di pruno", de:"Pflaumenblüte" },
+      "Rain Dew": { zh:"雨露", fr:"Rosée de pluie", it:"Rugiada di pioggia", de:"Regentau" },
+      "Peony": { zh:"牡丹", fr:"Pivoine", it:"Peonia", de:"Pfingstrose" },
+      "Bamboo Leaf": { zh:"竹叶", fr:"Feuille de bambou", it:"Foglia di bambù", de:"Bambusblatt" },
+      "Cherry Blossom": { zh:"樱花", fr:"Fleur de cerisier", it:"Fiore di ciliegio", de:"Kirschblüte" },
+      "Fresh Grass": { zh:"青草", fr:"Herbe fraîche", it:"Erba fresca", de:"Frisches Gras" },
+      "Willow Leaf": { zh:"柳叶", fr:"Feuille de saule", it:"Foglia di salice", de:"Weidenblatt" },
+      "White Tea": { zh:"白茶", fr:"Thé blanc", it:"Tè bianco", de:"Weißer Tee" },
+      "Orchid": { zh:"兰花", fr:"Orchidée", it:"Orchidea", de:"Orchidee" },
+      "Spring Moss": { zh:"春苔", fr:"Mousse printanière", it:"Muschio primaverile", de:"Frühlingsmoos" },
+      "Citrus Zest": { zh:"柑橘皮", fr:"Zeste d’agrume", it:"Scorza di agrumi", de:"Zitrusschale" },
+      "Lemongrass": { zh:"柠檬草", fr:"Citronnelle", it:"Citronella", de:"Zitronengras" },
+      "Mint": { zh:"薄荷", fr:"Menthe", it:"Menta", de:"Minze" },
+      "Lotus Leaf": { zh:"荷叶", fr:"Feuille de lotus", it:"Foglia di loto", de:"Lotusblatt" },
+      "Bergamot": { zh:"佛手柑", fr:"Bergamote", it:"Bergamotto", de:"Bergamotte" },
+      "Green Mandarin": { zh:"青橘", fr:"Mandarine verte", it:"Mandarino verde", de:"Grüne Mandarine" },
+      "Watermelon": { zh:"西瓜", fr:"Pastèque", it:"Anguria", de:"Wassermelone" },
+      "Sunlit Cedar": { zh:"暖阳雪松", fr:"Cèdre ensoleillé", it:"Cedro al sole", de:"Sonnenzeder" },
+      "Peppermint": { zh:"胡椒薄荷", fr:"Menthe poivrée", it:"Menta piperita", de:"Pfefferminze" },
+      "Lemon Tea": { zh:"柠檬茶", fr:"Thé citron", it:"Tè al limone", de:"Zitronentee" },
+      "Grapefruit": { zh:"葡萄柚", fr:"Pamplemousse", it:"Pompelmo", de:"Grapefruit" },
+      "Cooling Basil": { zh:"清凉罗勒", fr:"Basilic frais", it:"Basilico fresco", de:"Kühlender Basilikum" },
+      "Osmanthus": { zh:"桂花", fr:"Osmanthus", it:"Osmanto", de:"Osmanthus" },
+      "Fig": { zh:"无花果", fr:"Figue", it:"Fico", de:"Feige" },
+      "Pear Blossom": { zh:"梨花", fr:"Fleur de poirier", it:"Fiore di pero", de:"Birnenblüte" },
+      "Amber Wood": { zh:"琥珀木", fr:"Bois ambré", it:"Legno ambrato", de:"Bernsteinholz" },
+      "Cedarwood": { zh:"雪松木", fr:"Bois de cèdre", it:"Legno di cedro", de:"Zedernholz" },
+      "Chrysanthemum": { zh:"菊花", fr:"Chrysanthème", it:"Crisantemo", de:"Chrysantheme" },
+      "Dried Orange Peel": { zh:"陈皮", fr:"Écorce d’orange séchée", it:"Buccia d’arancia secca", de:"Getrocknete Orangenschale" },
+      "Pine Needle": { zh:"松针", fr:"Aiguille de pin", it:"Ago di pino", de:"Kiefernnadel" },
+      "Smoked Tea": { zh:"烟熏茶", fr:"Thé fumé", it:"Tè affumicato", de:"Rauchtee" },
+      "Warm Fig": { zh:"暖无花果", fr:"Figue chaude", it:"Fico caldo", de:"Warme Feige" },
+      "Sandalwood": { zh:"檀香", fr:"Santal", it:"Sandalo", de:"Sandelholz" },
+      "Cedar": { zh:"雪松", fr:"Cèdre", it:"Cedro", de:"Zeder" },
+      "Vanilla": { zh:"香草", fr:"Vanille", it:"Vaniglia", de:"Vanille" },
+      "Snow Pear": { zh:"雪梨", fr:"Poire des neiges", it:"Pera neve", de:"Schneebirne" },
+      "Frankincense": { zh:"乳香", fr:"Encens", it:"Incenso", de:"Weihrauch" },
+      "Winter Pine": { zh:"冬松", fr:"Pin d’hiver", it:"Pino d’inverno", de:"Winterkiefer" },
+      "Cinnamon": { zh:"肉桂", fr:"Cannelle", it:"Cannella", de:"Zimt" },
+      "Juniper": { zh:"杜松", fr:"Genévrier", it:"Ginepro", de:"Wacholder" },
+      "Ginger Tea": { zh:"姜茶", fr:"Thé au gingembre", it:"Tè allo zenzero", de:"Ingwertee" },
+      "Agarwood": { zh:"沉香", fr:"Bois d’agar", it:"Legno di agar", de:"Adlerholz" },
+      "Red Date": { zh:"红枣", fr:"Jujube rouge", it:"Dattero rosso", de:"Rote Dattel" }
+    };
+    const aromaLabel = (value) => value === "none" ? tt("none") : (aromaLexicon[value]?.[lang] || value);
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
+        const merged = { ...defaultState, ...saved };
+        if (!merged.checkout && merged.checkin && saved.nights) merged.checkout = addDaysISO(merged.checkin, Number(saved.nights || 1));
+        return merged;
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function roomFallbackFor(term) {
+      const offset = 7;
+      const fallback = interiorRoomImages[(Number(term.id) + offset) % interiorRoomImages.length];
+      return fallback === term.img ? interiorRoomImages[(Number(term.id) + offset + 1) % interiorRoomImages.length] : fallback;
+    }
+
+    function setRoomImage(id, src, fallbackSrc) {
+      const img = $(id);
+      if (!img) return;
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSrc;
+      };
+      img.src = src;
+    }
+
+    function todayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    function addDaysISO(iso, days) {
+      const date = new Date(`${iso}T00:00:00`);
+      date.setDate(date.getDate() + days);
+      const offset = date.getTimezoneOffset() * 60000;
+      return new Date(date.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    function checkoutISO() {
+      if (!state.checkout) return tt("notSelected");
+      return state.checkout;
+    }
+
+    function stayNights() {
+      if (!state.checkin || !state.checkout) return 0;
+      const date = new Date(`${state.checkin}T00:00:00`);
+      const checkout = new Date(`${state.checkout}T00:00:00`);
+      const diff = Math.round((checkout - date) / 86400000);
+      return diff > 0 ? diff : 0;
+    }
+
+    function flatpickrLocale() {
+      if (!window.flatpickr) return "default";
+      const localeMap = {
+        en: "default",
+        zh: window.flatpickr.l10ns.zh,
+        fr: window.flatpickr.l10ns.fr,
+        it: window.flatpickr.l10ns.it,
+        de: window.flatpickr.l10ns.de
+      };
+      return localeMap[lang] || "default";
+    }
+
+    function initDatePickers() {
+      if (!window.flatpickr) return;
+      const checkinInput = $("checkin");
+      const checkoutInput = $("checkout");
+      if (!checkinInput || !checkoutInput) return;
+      if (checkinPicker) checkinPicker.destroy();
+      if (checkoutPicker) checkoutPicker.destroy();
+
+      const minDate = todayISO();
+      const checkoutMin = state.checkin ? addDaysISO(state.checkin, 1) : minDate;
+      const locale = flatpickrLocale();
+
+      checkinPicker = window.flatpickr(checkinInput, {
+        locale,
+        dateFormat: "Y-m-d",
+        allowInput: false,
+        disableMobile: true,
+        minDate,
+        defaultDate: state.checkin || null,
+        onChange: (_, dateStr) => {
+          state.checkin = dateStr;
+          const nextMin = dateStr ? addDaysISO(dateStr, 1) : minDate;
+          if (checkoutPicker) checkoutPicker.set("minDate", nextMin);
+          if (state.checkout && state.checkout <= state.checkin) {
+            state.checkout = "";
+            if (checkoutPicker) checkoutPicker.clear();
+          }
+          saveState();
+          renderPriceAndSummary();
+        }
+      });
+
+      checkoutPicker = window.flatpickr(checkoutInput, {
+        locale,
+        dateFormat: "Y-m-d",
+        allowInput: false,
+        disableMobile: true,
+        minDate: checkoutMin,
+        defaultDate: state.checkout || null,
+        onChange: (_, dateStr) => {
+          state.checkout = dateStr;
+          saveState();
+          renderPriceAndSummary();
+        }
+      });
+    }
+
+    function currentTerm() {
+      return termData.find(term => term.id === Number(state.selectedId)) || termData[0];
+    }
+
+    function computeMatch() {
+      const values = Object.values(state.quiz).map(Number);
+      if (!values.length) return 0;
+      return values.reduce((sum, value, index) => sum + quizScores[index][value], 0) % 24;
+    }
+
+    function updateMatch() {
+      state.matchedId = computeMatch();
+      if (!state.manual) state.selectedId = state.matchedId;
+      const term = currentTerm();
+      if (!term.aromas.includes(state.aroma) && state.aroma !== "none") state.aroma = "none";
+    }
+
+    function totals() {
+      const nights = stayNights();
+      const room = currentTerm().price * nights;
+      let extras = 0;
+      if (state.extras.includes("breakfast")) extras += 20 * nights;
+      if (state.extras.includes("transfer")) extras += 35;
+      return { nights, nightly: currentTerm().price, room, extras, grand: room + extras };
+    }
+
+    function renderStatic() {
+      document.documentElement.lang = lang;
+      $("languageSelect").value = lang;
+      document.querySelectorAll("[data-i18n]").forEach(node => node.textContent = tt(node.dataset.i18n));
+      $("successMessage") && ($("successMessage").textContent = tt("successMessage"));
+    }
+
+    function renderQuiz() {
+      $("quizGrid").innerHTML = translations[lang].quiz.map((q, i) => `
+        <div class="quiz-card">
+          <h3>${i + 1}. ${q[0]}</h3>
+          <div class="quiz-options">
+            ${q[1].map((label, value) => `
+              <label class="choice">
+                <input type="radio" name="quiz-${i}" value="${value}" ${Number(state.quiz[i]) === value ? "checked" : ""}>
+                <span>${label}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTerm() {
+      const term = currentTerm();
+      setRoomImage("matchImage", term.img, roomFallbackFor(term));
+      setRoomImage("sideImage", term.img, roomFallbackFor(term));
+      $("matchName").textContent = `${term.name_zh} · ${termName(term)}`;
+      $("sideName").textContent = `${term.name_zh} · ${termName(term)}`;
+      const desc = `${termName(term)} · ${tt("description")}: ${seasonDescription(term.id)}`;
+      $("matchDesc").textContent = desc;
+      $("sideDesc").textContent = desc;
+      $("matchPrice").textContent = `${tt("nightlyRate")}: ${money(term.price)}`;
+      $("sidePrice").textContent = `${tt("nightlyRate")}: ${money(term.price)}`;
+      $("manualPicker").classList.toggle("show", state.showManual);
+      $("termSelect").innerHTML = termData.map(item => `<option value="${item.id}" ${item.id === Number(state.selectedId) ? "selected" : ""}>${item.name_zh} · ${termName(item)} · ${money(item.price)}</option>`).join("");
+    }
+
+    function seasonDescription(id) {
+      const season = id < 6 ? "spring" : id < 12 ? "summer" : id < 18 ? "autumn" : "winter";
+      const map = {
+        en: { spring:"a fresh and poetic room for renewal.", summer:"a bright room with open energy and warm light.", autumn:"a calm room for balance, harvest, and reflection.", winter:"a warm retreat for stillness and deep rest." },
+        zh: { spring:"适合焕新与诗意休憩。", summer:"明亮开阔，充满夏日能量。", autumn:"平衡沉静，适合收获与思考。", winter:"温暖安定，适合深度休息。" },
+        fr: { spring:"une chambre fraîche et poétique pour le renouveau.", summer:"une chambre lumineuse à l’énergie ouverte.", autumn:"une chambre calme pour l’équilibre et la réflexion.", winter:"un refuge chaleureux pour le repos profond." },
+        it: { spring:"una camera fresca e poetica per rinnovarsi.", summer:"una camera luminosa con energia aperta.", autumn:"una camera calma per equilibrio e riflessione.", winter:"un rifugio caldo per riposo profondo." },
+        de: { spring:"ein frisches, poetisches Zimmer für Neubeginn.", summer:"ein helles Zimmer mit offener Energie.", autumn:"ein ruhiges Zimmer für Balance und Reflexion.", winter:"ein warmer Rückzugsort für tiefe Ruhe." }
+      };
+      return map[lang][season] || map.en[season];
+    }
+
+    function renderCustomization() {
+      const groups = [
+        ["view", [["lake"],["city"],["garden"]]],
+        ["mattress", [["soft"],["medium"],["firm"]]],
+        ["pillow", [["down"],["latex"],["memory"],["buckwheat"]]],
+        ["duvet", [["lightCotton"],["standardTencel"],["heavySilk"]]],
+        ["pillowCount", [["1"],["2"],["4"]]],
+        ["drink", [["osmanthusOolong"],["rosePuer"],["agedWhite"],["jasmineLongjing"]]]
+      ];
+      const radioBlocks = groups.map(([key, options]) => `
+        <div class="form-section">
+          <h3>${translations[lang].groups[key]}</h3>
+          <div class="choice-grid ${options.length === 4 ? "four" : "three"}">
+            ${options.map(([value]) => `
+              <label class="choice">
+                <input type="radio" name="${key}" value="${value}" ${state[key] === value ? "checked" : ""}>
+                <span>${optionLabel(value)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+      const aromaOptions = ["none", ...currentTerm().aromas];
+      $("customizationGrid").innerHTML = radioBlocks + `
+        <div class="form-section">
+          <h3>${translations[lang].groups.aroma}</h3>
+          <select id="aromaSelect" name="aroma">${aromaOptions.map(value => `<option value="${value}" ${state.aroma === value ? "selected" : ""}>${aromaLabel(value)}</option>`).join("")}</select>
+        </div>
+        <div class="form-section">
+          <h3>${translations[lang].groups.extras}</h3>
+          <div class="choice-grid three">
+            ${["breakfast","transfer","yoga"].map(value => `
+              <label class="choice">
+                <input type="checkbox" name="extras" value="${value}" ${state.extras.includes(value) ? "checked" : ""}>
+                <span>${translations[lang].extraOptions[value] || translations.en.extraOptions[value]}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFormValues() {
+      ["fullName","email","phone","checkin","checkout"].forEach(name => {
+        const input = document.querySelector(`[name="${name}"]`);
+        if (input) input.value = state[name] || "";
+      });
+      initDatePickers();
+    }
+
+    function extrasLabel() {
+      const labels = state.extras.map(optionLabel);
+      return labels.length ? labels.join(", ") : tt("none");
+    }
+
+    function summaryRows() {
+      const total = totals();
+      const term = currentTerm();
+      return [
+        [tt("bookingReference"), state.reference || tt("notSelected")],
+        [tt("solarTerm"), `${term.name_zh} · ${termName(term)}`],
+        [tt("price"), money(term.price)],
+        [tt("aromas"), term.aromas.map(aromaLabel).join(", ")],
+        [tt("view"), optionLabel(state.view)],
+        [tt("mattress"), optionLabel(state.mattress)],
+        [tt("pillow"), optionLabel(state.pillow)],
+        [tt("duvet"), optionLabel(state.duvet)],
+        [tt("pillowCount"), optionLabel(state.pillowCount)],
+        [tt("aroma"), aromaLabel(state.aroma)],
+        [tt("drink"), optionLabel(state.drink)],
+        [tt("extras"), extrasLabel()],
+        [tt("guest"), state.fullName ? `${state.fullName} · ${state.email} · ${state.phone}` : tt("notSelected")],
+        [tt("dates"), state.checkin && state.checkout ? `${state.checkin} → ${checkoutISO()}` : tt("notSelected")],
+        [tt("nights"), total.nights],
+        [tt("roomTotal"), money(total.room)],
+        [tt("extrasTotal"), money(total.extras)],
+        [tt("grandTotal"), money(total.grand)]
+      ];
+    }
+
+    function renderPriceAndSummary() {
+      const total = totals();
+      $("rateBox").textContent = money(total.nightly);
+      $("nightsBox").textContent = String(total.nights);
+      $("extrasBox").textContent = money(total.extras);
+      $("totalBox").textContent = money(total.grand);
+      $("sideTotal").textContent = money(total.grand);
+      $("summaryList").innerHTML = summaryRows().slice(1).map(([label, value]) => `<li><strong>${label}</strong><span>${value}</span></li>`).join("");
+    }
+
+    function setStep(step) {
+      state.step = Math.max(0, Math.min(1, step));
+      document.querySelectorAll(".step").forEach((section, index) => section.classList.toggle("active", index === state.step));
+      document.querySelectorAll(".step-tab").forEach((tab, index) => tab.classList.toggle("active", index === state.step));
+      $("backBtn").disabled = state.step === 0;
+      $("nextBtn").style.display = state.step === 1 ? "none" : "inline-flex";
+      saveState();
+    }
+
+    function renderAll() {
+      updateMatch();
+      renderStatic();
+      renderQuiz();
+      renderTerm();
+      renderCustomization();
+      renderFormValues();
+      renderPriceAndSummary();
+      setStep(state.step);
+      toggleSuccess();
+      saveState();
+    }
+
+    function validate() {
+      const missing = [];
+      if (Object.keys(state.quiz).length < 6 && !state.manual) missing.push(translations[lang].required.quiz);
+      if (!state.fullName.trim()) missing.push(translations[lang].required.fullName);
+      if (!state.email.trim()) missing.push(translations[lang].required.email);
+      if (!state.phone.trim()) missing.push(translations[lang].required.phone);
+      if (!state.checkin || state.checkin < todayISO()) missing.push(translations[lang].required.checkin);
+      if (!state.checkout || state.checkout <= state.checkin) missing.push(translations[lang].required.checkout);
+      const nights = stayNights();
+      if (!nights || nights < 1 || nights > 7) missing.push(translations[lang].required.nights);
+      return missing;
+    }
+
+    function makeReference() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      return `ST-${Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("")}`;
+    }
+
+    function submitBooking() {
+      const missing = validate();
+      if (missing.length) {
+        $("alertBox").textContent = `${tt("alert")}: ${missing.join(", ")}.`;
+        $("alertBox").classList.add("show");
+        return;
+      }
+      $("alertBox").classList.remove("show");
+      state.booked = true;
+      state.reference = makeReference();
+      state.submittedAt = new Date().toISOString();
+      saveState();
+      renderSuccess();
+      toggleSuccess();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSuccess() {
+      const term = currentTerm();
+      $("successTitle").textContent = `${tt("successLabel")} · ${term.name_zh} ${termName(term)}`;
+      $("referenceBox").textContent = state.reference;
+      setRoomImage("successImage", term.img, roomFallbackFor(term));
+      $("successList").innerHTML = summaryRows().map(([label, value]) => `<li><strong>${label}</strong><span>${value}</span></li>`).join("");
+      renderReceipt();
+    }
+
+    function renderReceipt() {
+      const total = totals();
+      $("printReceipt").innerHTML = `
+        <div class="top">
+          <div>
+            <div class="eyebrow">24 Solar Terms Hotel</div>
+            <h2>${tt("receiptTitle")}</h2>
+            <p>${tt("receiptThanks")}</p>
+          </div>
+          <div class="ref">${state.reference}</div>
+        </div>
+        <h3>${tt("receiptDetails")}</h3>
+        <div class="grid">${summaryRows().map(([label, value]) => `<div class="row"><strong>${label}</strong><span>${value}</span></div>`).join("")}</div>
+        <div class="print-total">${tt("grandTotal")}: ${money(total.grand)}</div>
+      `;
+    }
+
+    function toggleSuccess() {
+      $("bookingLayout").classList.toggle("hidden", state.booked);
+      $("successView").classList.toggle("show", state.booked);
+      $("successView").classList.toggle("hidden", !state.booked);
+      if (state.booked) renderSuccess();
+    }
+
+    function resetBooking() {
+      sessionStorage.removeItem(STORAGE_KEY);
+      state = { ...defaultState, extras: [] };
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("input", (event) => {
+      const target = event.target;
+      if (!target.name || state.booked) return;
+      if (target.name.startsWith("quiz-")) {
+        state.quiz[target.name.split("-")[1]] = target.value;
+        state.manual = false;
+        renderAll();
+      } else if (target.name === "extras") {
+        state.extras = Array.from(document.querySelectorAll("input[name='extras']:checked")).map(input => input.value);
+        renderPriceAndSummary();
+        saveState();
+      } else if (target.name in state) {
+        state[target.name] = target.value;
+        renderPriceAndSummary();
+        saveState();
+        if (target.type === "radio" || target.tagName === "SELECT") renderAll();
+      }
+    });
+
+    $("languageSelect").addEventListener("change", (event) => {
+      lang = event.target.value;
+      localStorage.setItem(LANG_KEY, lang);
+      renderAll();
+    });
+    $("manualToggle").addEventListener("click", () => {
+      state.showManual = !state.showManual;
+      renderAll();
+    });
+    $("termSelect").addEventListener("change", (event) => {
+      state.selectedId = Number(event.target.value);
+      state.manual = true;
+      renderAll();
+    });
+    document.querySelectorAll("[data-step-target]").forEach(button => button.addEventListener("click", () => setStep(Number(button.dataset.stepTarget))));
+    $("backBtn").addEventListener("click", () => setStep(state.step - 1));
+    $("nextBtn").addEventListener("click", () => setStep(state.step + 1));
+    $("confirmBtn").addEventListener("click", submitBooking);
+    $("printBtn").addEventListener("click", () => {
+      renderReceipt();
+      $("printNote").textContent = tt("printHint");
+      window.print();
+    });
+    $("newBookingBtn").addEventListener("click", resetBooking);
+    $("resetBtn").addEventListener("click", resetBooking);
+
+    renderAll();
+  </script>
+</body>
+</html>
